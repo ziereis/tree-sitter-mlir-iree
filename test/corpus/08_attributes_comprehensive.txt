@@ -1,0 +1,468 @@
+================================================================================
+Attribute - integer literal
+================================================================================
+"test.op"() {value = 42} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (integer_literal)))
+      (function_type))))
+
+================================================================================
+Attribute - typed integer
+================================================================================
+"test.op"() {value = 42 : i32} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (typed_attribute
+            (integer_literal)
+            (type
+              (builtin_type
+                (integer_type))))))
+      (function_type))))
+
+================================================================================
+Attribute - float literal
+================================================================================
+"test.op"() {value = 3.14} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (float_literal)))
+      (function_type))))
+
+================================================================================
+Attribute - typed float
+================================================================================
+"test.op"() {value = 3.14 : f32} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (typed_attribute
+            (float_literal)
+            (type
+              (builtin_type
+                (float_type))))))
+      (function_type))))
+
+================================================================================
+Attribute - scientific notation
+================================================================================
+"test.op"() {value = 1.0e-5 : f64} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (typed_attribute
+            (float_literal)
+            (type
+              (builtin_type
+                (float_type))))))
+      (function_type))))
+
+================================================================================
+Attribute - string
+================================================================================
+"test.op"() {value = "hello"} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (string_literal)))
+      (function_type))))
+
+================================================================================
+Attribute - string with path
+================================================================================
+"test.op"() {path = "path/to/file"} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (string_literal)))
+      (function_type))))
+
+================================================================================
+Attribute - bool true
+================================================================================
+"test.op"() {flag = true} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (bool_literal)))
+      (function_type))))
+
+================================================================================
+Attribute - bool false
+================================================================================
+"test.op"() {flag = false} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (bool_literal)))
+      (function_type))))
+
+================================================================================
+Attribute - unit (no value)
+================================================================================
+"test.op"() {noinline} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)))
+      (function_type))))
+
+================================================================================
+Attribute - array simple
+================================================================================
+"test.op"() {values = [1, 2, 3]} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (array_attribute
+            (integer_literal)
+            (integer_literal)
+            (integer_literal))))
+      (function_type))))
+
+================================================================================
+Attribute - typed array
+================================================================================
+"test.op"() {values = array<i32: 1, 2, 3>} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (array_attribute
+            (type
+              (builtin_type
+                (integer_type)))
+            (integer_literal)
+            (integer_literal)
+            (integer_literal))))
+      (function_type))))
+
+================================================================================
+Attribute - empty dictionary
+================================================================================
+"test.op"() {} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute)
+      (function_type))))
+
+================================================================================
+Attribute - dictionary with multiple entries
+================================================================================
+"test.op"() {a = 1, b = 2} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (integer_literal))
+        (attribute_entry
+          (bare_id)
+          (integer_literal)))
+      (function_type))))
+
+================================================================================
+Attribute - dense scalar
+================================================================================
+"test.op"() {value = dense<0>} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (attribute
+            (builtin_attribute
+              (dense_attribute
+                (integer_literal))))))
+      (function_type))))
+
+================================================================================
+Attribute - dense float
+================================================================================
+"test.op"() {value = dense<0.0>} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (attribute
+            (builtin_attribute
+              (dense_attribute
+                (float_literal))))))
+      (function_type))))
+
+================================================================================
+Attribute - dense 1D array
+================================================================================
+"test.op"() {value = dense<[1, 2, 3]>} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (attribute
+            (builtin_attribute
+              (dense_attribute
+                (integer_literal)
+                (integer_literal)
+                (integer_literal))))))
+      (function_type))))
+
+================================================================================
+Attribute - dense 2D array
+================================================================================
+"test.op"() {value = dense<[[1, 2], [3, 4]]>} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (attribute
+            (builtin_attribute
+              (dense_attribute
+                (integer_literal)
+                (integer_literal)
+                (integer_literal)
+                (integer_literal))))))
+      (function_type))))
+
+================================================================================
+Attribute - affine map identity
+================================================================================
+"test.op"() {map = affine_map<(d0) -> (d0)>} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (attribute
+            (builtin_attribute
+              (affine_map)))))
+      (function_type))))
+
+================================================================================
+Attribute - affine map with expression
+================================================================================
+"test.op"() {map = affine_map<(d0, d1) -> (d0 + d1)>} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (attribute
+            (builtin_attribute
+              (affine_map)))))
+      (function_type))))
+
+================================================================================
+Attribute - symbol reference
+================================================================================
+"test.op"() {callee = @my_func} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (symbol_ref_id)))
+      (function_type))))
+
+================================================================================
+Attribute - nested symbol reference
+================================================================================
+"test.op"() {callee = @module::@func} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (symbol_ref_id
+            (symbol_ref_id))))
+      (function_type))))
+
+================================================================================
+Attribute - type as value
+================================================================================
+"test.op"() {type = i32} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (type
+            (builtin_type
+              (integer_type)))))
+      (function_type))))
+
+================================================================================
+Attribute - attribute alias
+================================================================================
+"test.op"() {attr = #my_attr} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (attribute
+            (attribute_alias
+              (attribute_alias_name)))))
+      (function_type))))
+
+================================================================================
+Attribute - dialect attribute simple
+================================================================================
+"test.op"() {attr = #hal.device} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (attribute
+            (dialect_attribute
+              (dialect_namespace)
+              (dialect_attr_name)))))
+      (function_type))))
+
+================================================================================
+Attribute - dialect attribute with body
+================================================================================
+"test.op"() {attr = #hal.device.target<"local">} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (attribute
+            (dialect_attribute
+              (dialect_namespace)
+              (dialect_attr_name)
+              (dialect_attr_body)))))
+      (function_type))))

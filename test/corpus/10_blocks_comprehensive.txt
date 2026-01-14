@@ -1,0 +1,354 @@
+================================================================================
+Block - simple label
+================================================================================
+"test.op"() ({
+^bb0:
+  func.return
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (block
+            (block_label
+              (block_id)))
+          (operation
+            (custom_operation
+              (bare_id)))))
+      (function_type))))
+
+================================================================================
+Block - with single argument
+================================================================================
+"test.op"() ({
+^bb0(%arg0: i32):
+  func.return
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (block
+            (block_label
+              (block_id)
+              (block_arg_list
+                (block_arg
+                  (value_id)
+                  (type
+                    (builtin_type
+                      (integer_type)))))))
+          (operation
+            (custom_operation
+              (bare_id)))))
+      (function_type))))
+
+================================================================================
+Block - with multiple arguments
+================================================================================
+"test.op"() ({
+^bb0(%a: i32, %b: f32):
+  func.return
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (block
+            (block_label
+              (block_id)
+              (block_arg_list
+                (block_arg
+                  (value_id)
+                  (type
+                    (builtin_type
+                      (integer_type))))
+                (block_arg
+                  (value_id)
+                  (type
+                    (builtin_type
+                      (float_type)))))))
+          (operation
+            (custom_operation
+              (bare_id)))))
+      (function_type))))
+
+================================================================================
+Block - with tensor argument
+================================================================================
+"test.op"() ({
+^bb0(%arg0: tensor<4xf32>):
+  func.return
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (block
+            (block_label
+              (block_id)
+              (block_arg_list
+                (block_arg
+                  (value_id)
+                  (type
+                    (builtin_type
+                      (tensor_type
+                        (dimension)
+                        (type
+                          (builtin_type
+                            (float_type))))))))))
+          (operation
+            (custom_operation
+              (bare_id)))))
+      (function_type))))
+
+================================================================================
+Block - multiple blocks
+================================================================================
+"test.op"() ({
+^bb0:
+  func.return
+^bb1:
+  func.return
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (block
+            (block_label
+              (block_id)))
+          (operation
+            (custom_operation
+              (bare_id)))
+          (block
+            (block_label
+              (block_id)))
+          (operation
+            (custom_operation
+              (bare_id)))))
+      (function_type))))
+
+================================================================================
+Block - entry block then labeled
+================================================================================
+"test.op"() ({
+  func.return
+^bb1:
+  func.return
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (operation
+            (custom_operation
+              (bare_id)))
+          (block
+            (block_label
+              (block_id)))
+          (operation
+            (custom_operation
+              (bare_id)))))
+      (function_type))))
+
+================================================================================
+Block - with multiple operations
+================================================================================
+"test.op"() ({
+^bb0(%arg0: i32):
+  %0 = arith.constant 1 : i32
+  %1 = arith.constant 2 : i32
+  func.return
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (block
+            (block_label
+              (block_id)
+              (block_arg_list
+                (block_arg
+                  (value_id)
+                  (type
+                    (builtin_type
+                      (integer_type)))))))
+          (operation
+            (op_result_list
+              (op_result
+                (value_id)))
+            (custom_operation
+              (bare_id)
+              (integer_literal)
+              (type
+                (builtin_type
+                  (integer_type)))))
+          (operation
+            (op_result_list
+              (op_result
+                (value_id)))
+            (custom_operation
+              (bare_id)
+              (integer_literal)
+              (type
+                (builtin_type
+                  (integer_type)))))
+          (operation
+            (custom_operation
+              (bare_id)))))
+      (function_type))))
+
+================================================================================
+Block - with branch to successor
+================================================================================
+"test.op"() ({
+^bb0:
+  "cf.br"()[^bb1] : () -> ()
+^bb1:
+  func.return
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (block
+            (block_label
+              (block_id)))
+          (operation
+            (generic_operation
+              (string_literal)
+              (successor_list
+                (successor
+                  (block_id)))
+              (function_type)))
+          (block
+            (block_label
+              (block_id)))
+          (operation
+            (custom_operation
+              (bare_id)))))
+      (function_type))))
+
+================================================================================
+Block - with successor arguments
+================================================================================
+"test.op"() ({
+^bb0:
+  %c = arith.constant 1 : i32
+  "cf.br"(%c)[^bb1] : (i32) -> ()
+^bb1(%arg: i32):
+  func.return
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (block
+            (block_label
+              (block_id)))
+          (operation
+            (op_result_list
+              (op_result
+                (value_id)))
+            (custom_operation
+              (bare_id)
+              (integer_literal)
+              (type
+                (builtin_type
+                  (integer_type)))))
+          (operation
+            (generic_operation
+              (string_literal)
+              (value_use_list
+                (value_id))
+              (successor_list
+                (successor
+                  (block_id)))
+              (function_type
+                (type
+                  (builtin_type
+                    (integer_type))))))
+          (block
+            (block_label
+              (block_id)
+              (block_arg_list
+                (block_arg
+                  (value_id)
+                  (type
+                    (builtin_type
+                      (integer_type)))))))
+          (operation
+            (custom_operation
+              (bare_id)))))
+      (function_type))))
+
+================================================================================
+Block - deeply nested regions
+================================================================================
+"outer.op"() ({
+^entry:
+  "inner.op"() ({
+  ^inner_entry:
+    func.return
+  }) : () -> ()
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (block
+            (block_label
+              (block_id)))
+          (operation
+            (generic_operation
+              (string_literal)
+              (region_list
+                (region
+                  (block
+                    (block_label
+                      (block_id)))
+                  (operation
+                    (custom_operation
+                      (bare_id)))))
+              (function_type)))))
+      (function_type))))

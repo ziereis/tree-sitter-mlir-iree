@@ -342,6 +342,10 @@
       "required": true,
       "types": [
         {
+          "type": "array_attribute",
+          "named": true
+        },
+        {
           "type": "attribute",
           "named": true
         },
@@ -366,11 +370,23 @@
           "named": true
         },
         {
+          "type": "func_arg_list",
+          "named": true
+        },
+        {
           "type": "function_type",
           "named": true
         },
         {
           "type": "integer_literal",
+          "named": true
+        },
+        {
+          "type": "operand_value",
+          "named": true
+        },
+        {
+          "type": "region",
           "named": true
         },
         {
@@ -391,6 +407,14 @@
         },
         {
           "type": "type",
+          "named": true
+        },
+        {
+          "type": "typed_attribute",
+          "named": true
+        },
+        {
+          "type": "unit_literal",
           "named": true
         },
         {
@@ -573,6 +597,40 @@
     "type": "dimension",
     "named": true,
     "fields": {}
+  },
+  {
+    "type": "func_arg",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "type",
+          "named": true
+        },
+        {
+          "type": "value_id",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "func_arg_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "func_arg",
+          "named": true
+        }
+      ]
+    }
   },
   {
     "type": "function_type",
@@ -1119,7 +1177,8 @@
   },
   {
     "type": "comment",
-    "named": true
+    "named": true,
+    "extra": true
   },
   {
     "type": "complex",
@@ -1172,6 +1231,10 @@
   {
     "type": "offset",
     "named": false
+  },
+  {
+    "type": "operand_value",
+    "named": true
   },
   {
     "type": "strided",

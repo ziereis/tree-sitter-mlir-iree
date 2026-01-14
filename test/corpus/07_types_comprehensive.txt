@@ -1,0 +1,594 @@
+================================================================================
+Integer type - i1
+================================================================================
+"test.op"() : () -> i1
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))))))
+
+================================================================================
+Integer type - i8
+================================================================================
+"test.op"() : () -> i8
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))))))
+
+================================================================================
+Integer type - i16
+================================================================================
+"test.op"() : () -> i16
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))))))
+
+================================================================================
+Integer type - i32
+================================================================================
+"test.op"() : () -> i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))))))
+
+================================================================================
+Integer type - i64
+================================================================================
+"test.op"() : () -> i64
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))))))
+
+================================================================================
+Integer type - signed si32
+================================================================================
+"test.op"() : () -> si32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))))))
+
+================================================================================
+Integer type - unsigned ui32
+================================================================================
+"test.op"() : () -> ui32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))))))
+
+================================================================================
+Float type - f16
+================================================================================
+"test.op"() : () -> f16
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (float_type)))))))
+
+================================================================================
+Float type - f32
+================================================================================
+"test.op"() : () -> f32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (float_type)))))))
+
+================================================================================
+Float type - f64
+================================================================================
+"test.op"() : () -> f64
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (float_type)))))))
+
+================================================================================
+Float type - bf16
+================================================================================
+"test.op"() : () -> bf16
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (float_type)))))))
+
+================================================================================
+Float type - f8E4M3FN
+================================================================================
+"test.op"() : () -> f8E4M3FN
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (float_type)))))))
+
+================================================================================
+Index type
+================================================================================
+"test.op"() : () -> index
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (index_type)))))))
+
+================================================================================
+None type
+================================================================================
+"test.op"() : () -> none
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (none_type)))))))
+
+================================================================================
+Tensor type - scalar
+================================================================================
+"test.op"() : () -> tensor<f32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (tensor_type
+              (type
+                (builtin_type
+                  (float_type))))))))))
+
+================================================================================
+Tensor type - 1D static
+================================================================================
+"test.op"() : () -> tensor<4xf32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (tensor_type
+              (dimension)
+              (type
+                (builtin_type
+                  (float_type))))))))))
+
+================================================================================
+Tensor type - 1D dynamic
+================================================================================
+"test.op"() : () -> tensor<?xf32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (tensor_type
+              (dimension)
+              (type
+                (builtin_type
+                  (float_type))))))))))
+
+================================================================================
+Tensor type - 2D static
+================================================================================
+"test.op"() : () -> tensor<4x4xf32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (tensor_type
+              (dimension)
+              (dimension)
+              (type
+                (builtin_type
+                  (float_type))))))))))
+
+================================================================================
+Tensor type - 2D mixed
+================================================================================
+"test.op"() : () -> tensor<?x4xf32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (tensor_type
+              (dimension)
+              (dimension)
+              (type
+                (builtin_type
+                  (float_type))))))))))
+
+================================================================================
+Tensor type - unranked
+================================================================================
+"test.op"() : () -> tensor<*xf32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (tensor_type
+              (type
+                (builtin_type
+                  (float_type))))))))))
+
+================================================================================
+Memref type - 1D static
+================================================================================
+"test.op"() : () -> memref<4xf32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (memref_type
+              (dimension)
+              (type
+                (builtin_type
+                  (float_type))))))))))
+
+================================================================================
+Memref type - 1D dynamic
+================================================================================
+"test.op"() : () -> memref<?xf32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (memref_type
+              (dimension)
+              (type
+                (builtin_type
+                  (float_type))))))))))
+
+================================================================================
+Memref type - with memory space
+================================================================================
+"test.op"() : () -> memref<4xf32, 1>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (memref_type
+              (dimension)
+              (type
+                (builtin_type
+                  (float_type))))))))))
+
+================================================================================
+Vector type - 1D
+================================================================================
+"test.op"() : () -> vector<4xf32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (vector_type
+              (type
+                (builtin_type
+                  (float_type))))))))))
+
+================================================================================
+Vector type - 2D
+================================================================================
+"test.op"() : () -> vector<4x4xf32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (vector_type
+              (type
+                (builtin_type
+                  (float_type))))))))))
+
+================================================================================
+Vector type - scalable
+================================================================================
+"test.op"() : () -> vector<[4]xf32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (vector_type
+              (type
+                (builtin_type
+                  (float_type))))))))))
+
+================================================================================
+Complex type
+================================================================================
+"test.op"() : () -> complex<f32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (complex_type
+              (type
+                (builtin_type
+                  (float_type))))))))))
+
+================================================================================
+Tuple type - two elements
+================================================================================
+"test.op"() : () -> tuple<i32, f32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (tuple_type
+              (type
+                (builtin_type
+                  (integer_type)))
+              (type
+                (builtin_type
+                  (float_type))))))))))
+
+================================================================================
+Tuple type - empty
+================================================================================
+"test.op"() : () -> tuple<>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (tuple_type)))))))
+
+================================================================================
+Function type - no args no return
+================================================================================
+"test.op"() : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type))))
+
+================================================================================
+Function type - one arg one return
+================================================================================
+"test.op"() : (i32) -> i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))
+        (type
+          (builtin_type
+            (integer_type)))))))
+
+================================================================================
+Function type - multiple args multiple returns
+================================================================================
+"test.op"() : (i32, f32) -> (i32, f32)
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))
+        (type
+          (builtin_type
+            (float_type)))
+        (type
+          (builtin_type
+            (integer_type)))
+        (type
+          (builtin_type
+            (float_type)))))))
+
+================================================================================
+Dialect type - simple
+================================================================================
+"test.op"() : () -> !hal.buffer
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (dialect_type
+            (dialect_namespace)
+            (dialect_type_name)))))))
+
+================================================================================
+Dialect type - with body
+================================================================================
+"test.op"() : () -> !vm.ref<!hal.buffer_view>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (dialect_type
+            (dialect_namespace)
+            (dialect_type_name)
+            (dialect_type_body
+              (type
+                (dialect_type
+                  (dialect_namespace)
+                  (dialect_type_name))))))))))
+
+================================================================================
+Type alias
+================================================================================
+"test.op"() : () -> !my_type
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (type_alias
+            (type_alias_name)))))))

@@ -1,0 +1,281 @@
+================================================================================
+Arrow return - single type
+================================================================================
+func.func @test() -> i32 {
+  func.return
+}
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (symbol_ref_id)
+      (value_use_list_parens)
+      (type (builtin_type (integer_type)))
+      (region
+        (operation
+          (custom_operation (bare_id)))))))
+
+================================================================================
+Arrow return - multiple types in parens
+================================================================================
+func.func @test() -> (i32, f32) {
+  func.return
+}
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (symbol_ref_id)
+      (value_use_list_parens)
+      (type (builtin_type (integer_type)))
+      (type (builtin_type (float_type)))
+      (region
+        (operation
+          (custom_operation (bare_id)))))))
+
+================================================================================
+Arrow return - with arguments
+================================================================================
+func.func @abs(%input : tensor<f32>) -> tensor<f32> {
+  func.return
+}
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (symbol_ref_id)
+      (func_arg_list
+        (func_arg
+          (value_id)
+          (type (builtin_type (tensor_type (type (builtin_type (float_type))))))))
+      (type (builtin_type (tensor_type (type (builtin_type (float_type))))))
+      (region
+        (operation
+          (custom_operation (bare_id)))))))
+
+================================================================================
+Assignment - global with dense
+================================================================================
+util.global @state = dense<0.0> : tensor<f32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (symbol_ref_id)
+      (attribute (builtin_attribute (dense_attribute (float_literal))))
+      (type (builtin_type (tensor_type (type (builtin_type (float_type)))))))))
+
+================================================================================
+Assignment - global with modifiers
+================================================================================
+util.global private mutable @counter = dense<0> : tensor<i32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation (bare_id)))
+  (operation
+    (custom_operation (bare_id)))
+  (operation
+    (custom_operation
+      (bare_id)
+      (symbol_ref_id)
+      (attribute (builtin_attribute (dense_attribute (integer_literal))))
+      (type (builtin_type (tensor_type (type (builtin_type (integer_type)))))))))
+
+================================================================================
+Bare operands - single
+================================================================================
+%0 = math.absf %input : tensor<f32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (op_result_list (op_result (value_id)))
+    (custom_operation
+      (bare_id)
+      (operand_value)
+      (type (builtin_type (tensor_type (type (builtin_type (float_type)))))))))
+
+================================================================================
+Bare operands - multiple
+================================================================================
+%sum = arith.addi %a, %b : i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (op_result_list (op_result (value_id)))
+    (custom_operation
+      (bare_id)
+      (operand_value)
+      (operand_value)
+      (type (builtin_type (integer_type))))))
+
+================================================================================
+Bare operands - return single type
+================================================================================
+func.return %a : i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (operand_value)
+      (type (builtin_type (integer_type))))))
+
+================================================================================
+Bare region - initializer
+================================================================================
+util.initializer {
+  util.return
+}
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (region
+        (operation
+          (custom_operation (bare_id)))))))
+
+================================================================================
+Bare region - function body
+================================================================================
+func.func @test() {
+  func.return
+}
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (symbol_ref_id)
+      (value_use_list_parens)
+      (region
+        (operation
+          (custom_operation (bare_id)))))))
+
+================================================================================
+Bare region - module
+================================================================================
+module {
+  func.return
+}
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (region
+        (operation
+          (custom_operation (bare_id)))))))
+
+================================================================================
+Combined - function with arrow and bare region
+================================================================================
+func.func @abs(%x : f32) -> f32 {
+  %0 = math.absf %x : f32
+  func.return %0 : f32
+}
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (symbol_ref_id)
+      (func_arg_list
+        (func_arg (value_id) (type (builtin_type (float_type)))))
+      (type (builtin_type (float_type)))
+      (region
+        (operation
+          (op_result_list (op_result (value_id)))
+          (custom_operation
+            (bare_id)
+            (operand_value)
+            (type (builtin_type (float_type)))))
+        (operation
+          (custom_operation
+            (bare_id)
+            (operand_value)
+            (type (builtin_type (float_type)))))))))
+
+================================================================================
+Combined - global and initializer
+================================================================================
+util.global @state = dense<0.0> : tensor<f32>
+util.initializer {
+  util.return
+}
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (symbol_ref_id)
+      (attribute (builtin_attribute (dense_attribute (float_literal))))
+      (type (builtin_type (tensor_type (type (builtin_type (float_type))))))))
+  (operation
+    (custom_operation
+      (bare_id)
+      (region
+        (operation
+          (custom_operation (bare_id)))))))
+
+================================================================================
+Bare operands with commas
+================================================================================
+%result = arith.select %cond, %a, %b : i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (op_result_list (op_result (value_id)))
+    (custom_operation
+      (bare_id)
+      (operand_value)
+      (operand_value)
+      (operand_value)
+      (type (builtin_type (integer_type))))))
+
+================================================================================
+Bare operand sequence
+================================================================================
+%0 = test.op %x : i32
+%1 = test.op %0 : i32
+%2 = test.op %1 : i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (op_result_list (op_result (value_id)))
+    (custom_operation
+      (bare_id)
+      (operand_value)
+      (type (builtin_type (integer_type)))))
+  (operation
+    (op_result_list (op_result (value_id)))
+    (custom_operation
+      (bare_id)
+      (operand_value)
+      (type (builtin_type (integer_type)))))
+  (operation
+    (op_result_list (op_result (value_id)))
+    (custom_operation
+      (bare_id)
+      (operand_value)
+      (type (builtin_type (integer_type))))))

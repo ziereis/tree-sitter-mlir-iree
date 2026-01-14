@@ -1,0 +1,331 @@
+================================================================================
+Custom op - simple no body
+================================================================================
+func.return
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id))))
+
+================================================================================
+Custom op - with parens operands single
+================================================================================
+func.return (%x) : i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (value_use_list_parens
+        (value_use_list
+          (value_id)))
+      (type
+        (builtin_type
+          (integer_type))))))
+
+================================================================================
+Custom op - with parens operands multiple
+================================================================================
+test.op (%a, %b) : i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (value_use_list_parens
+        (value_use_list
+          (value_id)
+          (value_id)))
+      (type
+        (builtin_type
+          (integer_type))))))
+
+================================================================================
+Custom op - with empty parens
+================================================================================
+func.call @test() : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (symbol_ref_id)
+      (value_use_list_parens)
+      (function_type))))
+
+================================================================================
+Custom op - with symbol ref
+================================================================================
+func.call @my_func : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (symbol_ref_id)
+      (function_type))))
+
+================================================================================
+Custom op - with nested symbol ref
+================================================================================
+func.call @module::@func : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (symbol_ref_id
+        (symbol_ref_id))
+      (function_type))))
+
+================================================================================
+Custom op - with dictionary attribute
+================================================================================
+test.op {attr = "value"} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (string_literal)))
+      (function_type))))
+
+================================================================================
+Custom op - with multiple dict entries
+================================================================================
+test.op {a = 1, b = 2} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (integer_literal))
+        (attribute_entry
+          (bare_id)
+          (integer_literal)))
+      (function_type))))
+
+================================================================================
+Custom op - with region in parens
+================================================================================
+scf.if (%cond) ({
+  scf.yield
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (value_use_list_parens
+        (value_use_list
+          (value_id)))
+      (region_list
+        (region
+          (operation
+            (custom_operation
+              (bare_id)))))
+      (function_type))))
+
+================================================================================
+Custom op - with successor list
+================================================================================
+cf.br [^bb0]
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (successor_list
+        (successor
+          (block_id))))))
+
+================================================================================
+Custom op - with multiple successors
+================================================================================
+cf.cond_br (%cond) [^bb0, ^bb1]
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (value_use_list_parens
+        (value_use_list
+          (value_id)))
+      (successor_list
+        (successor
+          (block_id))
+        (successor
+          (block_id))))))
+
+================================================================================
+Custom op - with result
+================================================================================
+%0 = arith.constant 42 : i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (op_result_list
+      (op_result
+        (value_id)))
+    (custom_operation
+      (bare_id)
+      (integer_literal)
+      (type
+        (builtin_type
+          (integer_type))))))
+
+================================================================================
+Custom op - with multiple results
+================================================================================
+%0, %1 = test.multi : () -> (i32, f32)
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (op_result_list
+      (op_result
+        (value_id))
+      (op_result
+        (value_id)))
+    (custom_operation
+      (bare_id)
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))
+        (type
+          (builtin_type
+            (float_type)))))))
+
+================================================================================
+Custom op - with dialect attribute
+================================================================================
+test.op #my_attr : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (attribute
+        (attribute_alias
+          (attribute_alias_name)))
+      (function_type))))
+
+================================================================================
+Custom op - with dense attribute
+================================================================================
+%c = arith.constant dense<0.0> : tensor<f32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (op_result_list
+      (op_result
+        (value_id)))
+    (custom_operation
+      (bare_id)
+      (attribute
+        (builtin_attribute
+          (dense_attribute
+            (float_literal))))
+      (type
+        (builtin_type
+          (tensor_type
+            (type
+              (builtin_type
+                (float_type)))))))))
+
+================================================================================
+Custom op - with type annotation
+================================================================================
+test.op : i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (type
+        (builtin_type
+          (integer_type))))))
+
+================================================================================
+Custom op - with function type annotation
+================================================================================
+test.op : () -> i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))))))
+
+================================================================================
+Custom op - with complex type
+================================================================================
+test.op : tensor<4x4xf32>
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (type
+        (builtin_type
+          (tensor_type
+            (dimension)
+            (dimension)
+            (type
+              (builtin_type
+                (float_type)))))))))
+
+================================================================================
+Custom op - with location
+================================================================================
+func.return loc(unknown)
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id))
+    (trailing_location)))
+
+================================================================================
+Custom op - with file location
+================================================================================
+func.return loc("test.mlir":10:5)
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id))
+    (trailing_location
+      (string_literal)
+      (integer_literal)
+      (integer_literal))))

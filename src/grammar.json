@@ -2403,7 +2403,7 @@
     },
     "custom_operation": {
       "type": "PREC_LEFT",
-      "value": 1,
+      "value": 10,
       "content": {
         "type": "SEQ",
         "members": [
@@ -2427,15 +2427,23 @@
       }
     },
     "_custom_operation_body": {
-      "type": "REPEAT1",
+      "type": "PREC_LEFT",
+      "value": 100,
       "content": {
-        "type": "SYMBOL",
-        "name": "_custom_operation_element"
+        "type": "REPEAT1",
+        "content": {
+          "type": "SYMBOL",
+          "name": "_custom_operation_element"
+        }
       }
     },
     "_custom_operation_element": {
       "type": "CHOICE",
       "members": [
+        {
+          "type": "SYMBOL",
+          "name": "func_arg_list"
+        },
         {
           "type": "SYMBOL",
           "name": "value_use_list_parens"
@@ -2450,11 +2458,23 @@
         },
         {
           "type": "SYMBOL",
+          "name": "region"
+        },
+        {
+          "type": "SYMBOL",
           "name": "dictionary_attribute"
         },
         {
           "type": "SYMBOL",
           "name": "_type_annotation"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_arrow_return"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_custom_op_assignment"
         },
         {
           "type": "SYMBOL",
@@ -2478,19 +2498,51 @@
         },
         {
           "type": "SYMBOL",
-          "name": "integer_literal"
+          "name": "operand_value"
         },
         {
-          "type": "SYMBOL",
-          "name": "float_literal"
+          "type": "STRING",
+          "value": ","
         },
         {
-          "type": "SYMBOL",
-          "name": "string_literal"
+          "type": "PREC",
+          "value": 1,
+          "content": {
+            "type": "SYMBOL",
+            "name": "type"
+          }
         },
         {
-          "type": "SYMBOL",
-          "name": "bool_literal"
+          "type": "PREC",
+          "value": 2,
+          "content": {
+            "type": "SYMBOL",
+            "name": "integer_literal"
+          }
+        },
+        {
+          "type": "PREC",
+          "value": 2,
+          "content": {
+            "type": "SYMBOL",
+            "name": "float_literal"
+          }
+        },
+        {
+          "type": "PREC",
+          "value": 2,
+          "content": {
+            "type": "SYMBOL",
+            "name": "string_literal"
+          }
+        },
+        {
+          "type": "PREC",
+          "value": 2,
+          "content": {
+            "type": "SYMBOL",
+            "name": "bool_literal"
+          }
         },
         {
           "type": "SYMBOL",
@@ -2599,6 +2651,45 @@
         }
       }
     },
+    "_arrow_return": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "->"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_type_list_parens"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "type"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "_custom_op_assignment": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "="
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_attribute_value"
+        }
+      ]
+    },
     "_type_annotation": {
       "type": "PREC_RIGHT",
       "value": 2,
@@ -2672,6 +2763,69 @@
         {
           "type": "STRING",
           "value": ")"
+        }
+      ]
+    },
+    "func_arg_list": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "func_arg"
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": ","
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "func_arg"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
+    },
+    "func_arg": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "value_id"
+        },
+        {
+          "type": "STRING",
+          "value": ":"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "type"
         }
       ]
     },
@@ -3134,9 +3288,33 @@
       "name": "comment"
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    [
+      "dictionary_attribute",
+      "region"
+    ],
+    [
+      "attribute_entry",
+      "_custom_op_assignment"
+    ],
+    [
+      "func_arg_list",
+      "value_use_list_parens"
+    ],
+    [
+      "_type_list_parens",
+      "func_arg_list",
+      "value_use_list_parens"
+    ]
+  ],
   "precedences": [],
-  "externals": [],
+  "externals": [
+    {
+      "type": "SYMBOL",
+      "name": "operand_value"
+    }
+  ],
   "inline": [],
-  "supertypes": []
+  "supertypes": [],
+  "reserved": {}
 }

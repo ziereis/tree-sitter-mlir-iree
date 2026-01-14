@@ -18,11 +18,23 @@ module.exports = grammar({
 
   extras: ($) => [/\s/, $.comment],
 
+  // External scanner for context-sensitive tokens
+  externals: ($) => [
+    $.operand_value, // %value that is NOT followed by '=' (i.e., an operand, not a result)
+  ],
+
   // GLR conflicts
   conflicts: ($) => [
-    // GLR conflicts are no longer needed since we resolved the ambiguities:
-    // - value_id no longer greedily matches `:` (fixed result number parsing)
-    // - block_label has higher dynamic precedence than operation in regions
+    // Handle ambiguity between { } as dictionary_attribute vs region in custom operations
+    // An empty {} or {key=value} is a dictionary; {operation} is a region
+    [$.dictionary_attribute, $.region],
+    // Handle ambiguity between attribute_entry (key = value) and custom_op_assignment (= value)
+    // Inside a region that looks like { key = value }, both interpretations are valid
+    [$.attribute_entry, $._custom_op_assignment],
+    // Handle ambiguity between () as empty func_arg_list or empty value_use_list_parens
+    [$.func_arg_list, $.value_use_list_parens],
+    // Handle ambiguity between () as type_list_parens, func_arg_list, or value_use_list_parens
+    [$._type_list_parens, $.func_arg_list, $.value_use_list_parens],
   ],
 
   rules: {
@@ -623,10 +635,10 @@ module.exports = grammar({
     // ----- Custom Operation -----
     // custom-operation ::= bare-id custom-operation-body
     // Custom operations have dialect-specific syntax; we parse them permissively
-    // Use prec.left to prefer consuming more tokens (greedy matching)
+    // Use prec.left with high precedence to prefer consuming more tokens (greedy matching)
     custom_operation: ($) =>
       prec.left(
-        1,
+        10,
         seq(
           $.bare_id, // Operation name like "arith.addi" or "func.return"
           optional($._custom_operation_body),
@@ -635,26 +647,34 @@ module.exports = grammar({
 
     // Custom operation body - permissive parsing of operands, attributes, regions, types
     // The body continues until we hit something that can't be part of this operation
-    _custom_operation_body: ($) => repeat1($._custom_operation_element),
+    // Use prec.right to prefer extending the body rather than starting a new operation
+    // Use prec.left with high precedence to prefer consuming more tokens (shift over reduce)
+    _custom_operation_body: ($) =>
+      prec.left(100, repeat1($._custom_operation_element)),
 
     _custom_operation_element: ($) =>
       choice(
+        $.func_arg_list, // (%arg : type, ...) - function arguments with types
         $.value_use_list_parens, // (%a, %b) - operands in parentheses
         $.successor_list, // [^bb0, ^bb1]
-        $.region_list, // ({ ... })
+        $.region_list, // ({ ... }) - multiple regions in parens
+        $.region, // { ... } - bare single region
         $.dictionary_attribute, // {attr = value}
         $._type_annotation, // : type or : (types) -> types
+        $._arrow_return, // -> type or -> (types) - function return types
+        $._custom_op_assignment, // = value - assignment syntax
         $.attribute, // #attr
         $.symbol_ref_id, // @symbol
         $._successor_with_args, // ^bb(%args) - successor with values
         prec(-2, $.block_id), // ^bb - bare successor ref (lower precedence than _successor_with_args)
-        $.integer_literal, // Literal values
-        $.float_literal,
-        $.string_literal,
-        $.bool_literal,
+        $.operand_value, // %x - bare operand (external scanner ensures not followed by '=')
+        ",", // comma separator (between bare operands, types, etc.)
+        prec(1, $.type), // bare type (higher precedence than bare_id to prefer types like tensor<...>)
+        prec(2, $.integer_literal), // Literal values - higher precedence to continue operation
+        prec(2, $.float_literal),
+        prec(2, $.string_literal),
+        prec(2, $.bool_literal),
         $._custom_op_keyword, // to, step, iter_args, etc.
-        // Note: bare %value operands removed to avoid conflict with op_result
-        // Use (%a, %b) syntax for operands in custom operations
       ),
 
     // Successor with arguments: ^bb(%val1, %val2)
@@ -689,6 +709,15 @@ module.exports = grammar({
         ),
       ),
 
+    // Arrow return type for custom operations: -> type or -> (types)
+    // Used in function signatures like: func.func @name() -> i32
+    _arrow_return: ($) =>
+      prec.right(seq("->", choice($._type_list_parens, $.type))),
+
+    // Assignment in custom operations: = value
+    // Used in global definitions like: util.global @name = dense<0> : tensor<f32>
+    _custom_op_assignment: ($) => seq("=", $._attribute_value),
+
     // Type annotation for operations: : type or : (types) -> types
     // Higher precedence to prefer this over standalone type in custom op body
     _type_annotation: ($) =>
@@ -701,6 +730,13 @@ module.exports = grammar({
 
     // Value use list in parentheses (for custom operations)
     value_use_list_parens: ($) => seq("(", optional($.value_use_list), ")"),
+
+    // Function argument list: (%arg : type, ...) - like block_arg_list but reusable
+    // Used in function signatures like func.func @name(%arg : i32) -> i32
+    func_arg_list: ($) =>
+      seq("(", optional(seq($.func_arg, repeat(seq(",", $.func_arg)))), ")"),
+
+    func_arg: ($) => seq($.value_id, ":", $.type),
 
     // ----- Successor List -----
     // successor-list ::= '[' successor (',' successor)* ']'
