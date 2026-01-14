@@ -1,0 +1,279 @@
+================================================================================
+Generic operation - no operands, no results
+================================================================================
+"test.op"() : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (function_type))))
+
+================================================================================
+Generic operation - with result
+================================================================================
+%0 = "test.op"() : () -> i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (op_result_list
+      (op_result
+        (value_id)))
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))))))
+
+================================================================================
+Generic operation - with operands
+================================================================================
+"test.op"(%a, %b) : (i32, i32) -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (value_use_list
+        (value_id)
+        (value_id))
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))
+        (type
+          (builtin_type
+            (integer_type)))))))
+
+================================================================================
+Generic operation - with attributes
+================================================================================
+"test.op"() {value = 42 : i32} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (typed_attribute
+            (integer_literal)
+            (type
+              (builtin_type
+                (integer_type))))))
+      (function_type))))
+
+================================================================================
+Generic operation - arith.constant
+================================================================================
+%c42 = "arith.constant"() {value = 42 : i32} : () -> i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (op_result_list
+      (op_result
+        (value_id)))
+    (generic_operation
+      (string_literal)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (typed_attribute
+            (integer_literal)
+            (type
+              (builtin_type
+                (integer_type))))))
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))))))
+
+================================================================================
+Generic operation - with successors
+================================================================================
+"cf.br"()[^bb0] : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (successor_list
+        (successor
+          (block_id)))
+      (function_type))))
+
+================================================================================
+Generic operation - multiple results
+================================================================================
+%0, %1 = "test.multi"() : () -> (i32, f32)
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (op_result_list
+      (op_result
+        (value_id))
+      (op_result
+        (value_id)))
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))
+        (type
+          (builtin_type
+            (float_type)))))))
+
+================================================================================
+Generic operation - result with count
+================================================================================
+%0:2 = "test.multi"() : () -> (i32, i32)
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (op_result_list
+      (op_result
+        (value_id)))
+    (generic_operation
+      (string_literal)
+      (function_type
+        (type
+          (builtin_type
+            (integer_type)))
+        (type
+          (builtin_type
+            (integer_type)))))))
+
+================================================================================
+Custom operation - simple
+================================================================================
+func.return
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id))))
+
+================================================================================
+Custom operation - with operand
+================================================================================
+func.return (%0) : i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (value_use_list_parens
+        (value_use_list
+          (value_id)))
+      (type
+        (builtin_type
+          (integer_type))))))
+
+================================================================================
+Custom operation - with result
+================================================================================
+%0 = arith.constant 42 : i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (op_result_list
+      (op_result
+        (value_id)))
+    (custom_operation
+      (bare_id)
+      (integer_literal)
+      (type
+        (builtin_type
+          (integer_type))))))
+
+================================================================================
+Custom operation - arith.addi
+================================================================================
+%result = arith.addi (%a, %b) : i32
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (op_result_list
+      (op_result
+        (value_id)))
+    (custom_operation
+      (bare_id)
+      (value_use_list_parens
+        (value_use_list
+          (value_id)
+          (value_id)))
+      (type
+        (builtin_type
+          (integer_type))))))
+
+================================================================================
+Custom operation - with function reference
+================================================================================
+func.call @my_func() : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (symbol_ref_id)
+      (value_use_list_parens)
+      (function_type))))
+
+================================================================================
+Custom operation - with attributes
+================================================================================
+test.op {attr = "value"} : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (dictionary_attribute
+        (attribute_entry
+          (bare_id)
+          (string_literal)))
+      (function_type))))
+
+================================================================================
+Operation with trailing location
+================================================================================
+func.return loc(unknown)
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id))
+    (trailing_location)))
+
+================================================================================
+Operation with file location
+================================================================================
+func.return loc("test.mlir":10:5)
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id))
+    (trailing_location
+      (string_literal)
+      (integer_literal)
+      (integer_literal))))

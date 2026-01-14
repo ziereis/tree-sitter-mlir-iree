@@ -1,0 +1,262 @@
+================================================================================
+Region - empty
+================================================================================
+"test.op"() ({}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region))
+      (function_type))))
+
+================================================================================
+Region - single operation
+================================================================================
+"test.op"() ({
+  func.return
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (operation
+            (custom_operation
+              (bare_id)))))
+      (function_type))))
+
+================================================================================
+Region - multiple operations
+================================================================================
+"test.op"() ({
+  %0 = arith.constant 1 : i32
+  func.return (%0) : i32
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (operation
+            (op_result_list
+              (op_result
+                (value_id)))
+            (custom_operation
+              (bare_id)
+              (integer_literal)
+              (type
+                (builtin_type
+                  (integer_type)))))
+          (operation
+            (custom_operation
+              (bare_id)
+              (value_use_list_parens
+                (value_use_list
+                  (value_id)))
+              (type
+                (builtin_type
+                  (integer_type)))))))
+      (function_type))))
+
+================================================================================
+Region - with labeled block
+================================================================================
+"test.op"() ({
+^bb0:
+  func.return
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (block
+            (block_label
+              (block_id)))
+          (operation
+            (custom_operation
+              (bare_id)))))
+      (function_type))))
+
+================================================================================
+Region - entry block then labeled block
+================================================================================
+"test.op"() ({
+  func.return
+^bb1:
+  func.return
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (operation
+            (custom_operation
+              (bare_id)))
+          (block
+            (block_label
+              (block_id)))
+          (operation
+            (custom_operation
+              (bare_id)))))
+      (function_type))))
+
+================================================================================
+Block - with branch successor (generic form)
+================================================================================
+"test.op"() ({
+  "cf.br"()[^bb1] : () -> ()
+^bb1:
+  "cf.br"()[^bb1] : () -> ()
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (operation
+            (generic_operation
+              (string_literal)
+              (successor_list
+                (successor
+                  (block_id)))
+              (function_type)))
+          (block
+            (block_label
+              (block_id)))
+          (operation
+            (generic_operation
+              (string_literal)
+              (successor_list
+                (successor
+                  (block_id)))
+              (function_type)))))
+      (function_type))))
+
+================================================================================
+Block - with bracketed successor
+================================================================================
+"test.op"() ({
+  "cf.br"()[^bb1] : () -> ()
+^bb1:
+  "cf.br"()[^bb1] : () -> ()
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (operation
+            (generic_operation
+              (string_literal)
+              (successor_list
+                (successor
+                  (block_id)))
+              (function_type)))
+          (block
+            (block_label
+              (block_id)))
+          (operation
+            (generic_operation
+              (string_literal)
+              (successor_list
+                (successor
+                  (block_id)))
+              (function_type)))))
+      (function_type))))
+
+================================================================================
+Multiple regions
+================================================================================
+"test.op"() ({
+  func.return
+}, {
+  func.return
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (operation
+            (custom_operation
+              (bare_id))))
+        (region
+          (operation
+            (custom_operation
+              (bare_id)))))
+      (function_type))))
+
+================================================================================
+Nested regions
+================================================================================
+"outer.op"() ({
+  "inner.op"() ({
+    func.return
+  }) : () -> ()
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (generic_operation
+      (string_literal)
+      (region_list
+        (region
+          (operation
+            (generic_operation
+              (string_literal)
+              (region_list
+                (region
+                  (operation
+                    (custom_operation
+                      (bare_id)))))
+              (function_type)))))
+      (function_type))))
+
+================================================================================
+scf.if with regions
+================================================================================
+scf.if (%cond) ({
+  scf.yield
+}) : () -> ()
+--------------------------------------------------------------------------------
+
+(source_file
+  (operation
+    (custom_operation
+      (bare_id)
+      (value_use_list_parens
+        (value_use_list
+          (value_id)))
+      (region_list
+        (region
+          (operation
+            (custom_operation
+              (bare_id)))))
+      (function_type))))

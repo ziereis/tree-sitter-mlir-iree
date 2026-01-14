@@ -1,0 +1,13 @@
+{
+  "name": "tree-sitter-mlir",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for MLIR",
+  "main": "grammar.js",
+  "scripts": {
+    "build": "tree-sitter generate",
+    "test": "tree-sitter test"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.24.0"
+  }
+}
